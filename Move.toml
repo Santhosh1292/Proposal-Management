@@ -1,0 +1,15 @@
+[package]
+name = "proposal_management"
+version = "1.0.0"
+authors = []
+
+[addresses]
+santhu_address = "0x6a44d8fdfa769669ddd42dd63544142c275499bb50250a6310a321f059a351b5"
+[dev-addresses]
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-framework.git"
+rev = "mainnet"
+subdir = "aptos-framework"
+
+[dev-dependencies]
