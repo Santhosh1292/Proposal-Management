@@ -2,25 +2,23 @@ module santhu_address::ProposalManagement {
     use aptos_framework::signer;
     use aptos_framework::timestamp;
     
-    /// Struct representing a proposal in the system.
+
     struct Proposal has store, key {
-        title: vector<u8>,        // Title of the proposal
-        description: vector<u8>,  // Description of the proposal
-        votes_for: u64,          // Number of votes in favor
-        votes_against: u64,      // Number of votes against
-        created_at: u64,         // Timestamp when proposal was created
-        voting_deadline: u64,    // Deadline for voting
-        is_active: bool,         // Whether the proposal is still active
-        creator: address,        // Address of the proposal creator
+        title: vector<u8>,       
+        description: vector<u8>,  
+        votes_for: u64,          
+        votes_against: u64,      
+        created_at: u64,         
+        voting_deadline: u64,    
+        is_active: bool,        
+        creator: address,        
     }
     
-    /// Struct to track if a user has voted on a proposal
     struct VoteRecord has store, key {
-        has_voted: bool,         // Whether the user has voted
-        vote_choice: bool,       // True for "for", False for "against"
+        has_voted: bool,        
+        vote_choice: bool,      
     }
-    
-    /// Function to create a new proposal with voting deadline
+ 
     public fun create_proposal(
         creator: &signer, 
         title: vector<u8>, 
@@ -45,7 +43,6 @@ module santhu_address::ProposalManagement {
         move_to(creator, proposal);
     }
     
-    /// Function for users to vote on a proposal
     public fun vote_on_proposal(
         voter: &signer, 
         proposal_owner: address, 
@@ -54,18 +51,15 @@ module santhu_address::ProposalManagement {
         let voter_addr = signer::address_of(voter);
         let proposal = borrow_global_mut<Proposal>(proposal_owner);
         
-        // Check if proposal is still active and within deadline
         assert!(proposal.is_active, 1);
         assert!(timestamp::now_seconds() <= proposal.voting_deadline, 2);
-        
-        // Update vote counts based on the vote choice
+       
         if (vote_for) {
             proposal.votes_for = proposal.votes_for + 1;
         } else {
             proposal.votes_against = proposal.votes_against + 1;
         };
         
-        // Create vote record for the voter
         let vote_record = VoteRecord {
             has_voted: true,
             vote_choice: vote_for,
@@ -73,4 +67,5 @@ module santhu_address::ProposalManagement {
         
         move_to(voter, vote_record);
     }
+
 }
